@@ -8,40 +8,55 @@
 <body>
 
     <h1>Md Atiquzzaman Soikat</h1>
-    <p>Email: <a href="mailto:atiq@soikat.dev">atiq@soikat.dev</a> ❖ Phone: 8801726207822 ❖ Location: Dhaka, Bangladesh ❖ <a href="#">GitHub link</a></p>
+    <p><strong>Senior Full-Stack Engineer</strong></p>
+    <p>Email: <a href="mailto:atiq@soikat.dev">atiq@soikat.dev</a> ❖ Phone: 8801726207822 ❖ Location: Dhaka, Bangladesh (UTC+6) ❖ <a href="https://github.com/azs06">GitHub</a> ❖ <a href="https://www.linkedin.com/in/atiquzzaman-soikat/">LinkedIn</a> ❖ <a href="https://soikat.dev">soikat.dev</a></p>
+    <p>Hands-on engineering lead with 12+ years of experience, including 9+ on remote teams. Builds and leads TypeScript products, Node.js services and integrations across e-commerce and hospitality, with a focus on reliable workflows, automated testing and code review.</p>
 
     <h2>Work Experience</h2>
 
-    <h3>Skipper Hospitality</h3>
-    <p><strong>Senior Software Engineer/Lead Frontend Developer</strong> (Sep. 2021 – Present) - Ny, USA</p>
+    <h3>ReformedTech</h3>
+    <p><strong>CTO, Hands-on Engineering</strong> (Jan. 2025 – Present) - Dhaka, BD</p>
     <ul>
+        <li>Lead a three-person team building <a href="https://dokanepos.com">DokanePOS</a>, an AI-based POS and sales ERP used by 100+ businesses, with a Next.js frontend and Laravel API.</li>
+        <li>Built AI tool calling for DokanePOS sales and inventory reports, and kept scheduled loss and mismatch alerts rule-based.</li>
+        <li>Shipped the DokanePOS Shopify integration in two weeks. Kept inventory and accounting in the POS and sent Shopify fulfillment updates only after staff confirmed courier handoff.</li>
+        <li>Introduced Raspberry Pi services for offline POS operations.</li>
+        <li>Designed the architecture and deployment pipeline for Ekhanei, an online marketplace, and built roughly 80% of its React, Next.js and TypeScript frontend.</li>
+        <li>Built a Node.js/Express service that maps attendance-device events to clock-in, break and overtime records for a Laravel HR platform.</li>
+        <li>Migrated infrastructure from AWS at about USD 250 per month to three Hetzner servers at €70 per month.</li>
+    </ul>
+
+    <h3>Skipper Hospitality</h3>
+    <p><strong>Senior Software Engineer/Team Lead</strong> (Oct. 2021 – Dec. 2024) - Ny, USA</p>
+    <ul>
+        <li>Built an embeddable booking engine in Svelte, TypeScript and XState. Integrated hotel CRS/PMS APIs and modeled booking flows around asynchronous rates and availability.</li>
+        <li>Led a major XState upgrade across booking flows and mentored engineers through implementation and code review.</li>
+        <li>Introduced unit and end-to-end tests.</li>
+        <li>Lead the development of an internal component library for our booking widget.</li>
+        <li>Developed an open-source Svelte package (lightbox gallery) for our booking widget.</li>
+        <li>Lead the accessibility effort to make the booking widget more accessible.</li>
         <li>Lead the development and improvement of the custom 11ty framework that we use to develop client websites.</li>
         <li>Developed a CLI application on top of 11ty for our developers to use while creating new pages for our client’s websites.</li>
         <li>Implemented SEO audit before deployment on top of our custom 11ty framework.</li>
         <li>Implemented island architecture to have interactive web components in our 11ty static build websites.</li>
-        <li>Fixed permalink generated with HTML extension issues.</li>
-        <li>Bootstrapped, architected the booking widget application (Svelte, TypeScript, XState).</li>
-        <li>Lead the booking widget project and delivered the MVP with enough time to test and fine-tune the application before release.</li>
-        <li>Lead the development of an internal component library for our booking widget.</li>
-        <li>Developed an open-source Svelte package (lightbox gallery) for our booking widget.</li>
-        <li>Lead the accessibility effort to make the booking widget more accessible.</li>
     </ul>
 
     <h3>Butler Hospitality</h3>
-    <p><strong>Senior Frontend Engineer</strong> (Aug. 2018 – July 2021) - Ny, USA</p>
+    <p><strong>Senior Full-Stack Developer</strong> (Aug. 2018 – Aug. 2021) - Ny, USA</p>
     <ul>
         <li>Sole frontend developer for a period, fixing bugs and developing several projects.</li>
         <li>Bootstrapped and co-developed butlermenu.com using React.js and lightweight Bulma CSS library.</li>
-        <li>Developed mobile application features using React Native and other tools.</li>
-        <li>Developed a drag-and-drop system for a React Native project.</li>
+        <li>Shipped a React Native Android app for kitchen order operations, including drag-and-drop for upcoming orders.</li>
+        <li>Built TypeScript/Node.js services for data synchronization.</li>
         <li>Worked on the in-house order management system, developing several key features.</li>
         <li>Mentored junior developers and collaborated closely with designers for UI/UX improvements.</li>
     </ul>
 
     <h3>Jetaport/Skipper</h3>
-    <p><strong>Frontend Developer</strong> (Nov. 2015 – Apr. 2018) - Ny, USA</p>
+    <p><strong>Frontend Developer</strong> (Nov. 2015 – 2017) - Ny, USA</p>
     <ul>
         <li>Developed features using Ember.js and marketing pages using Vue.js 1.0.</li>
+        <li>Built real-time customer chat.</li>
         <li>Used Flexbox for responsive designs and pixel-perfect implementation.</li>
         <li>Worked on application redesign and deprecated code updates.</li>
     </ul>
@@ -59,6 +74,29 @@
         <li>Collaborated with frontend developers to design robust solutions.</li>
     </ul>
 
+    <h2>Selected Projects and Open Source</h2>
+
+    <h3><a href="https://github.com/azs06/pi-term">PiTerm</a></h3>
+    <p><strong>Open-source TypeScript AI assistant</strong></p>
+    <ul>
+        <li>Self-hosted AI coding assistant on Cloudflare Workers and Durable Objects that runs for about $5 a month.</li>
+        <li>Always-on agent with SQLite-backed sessions and alarms that resume work after runtime eviction. Keeps tool execution on a local runner, with cloud-model fallback when the runner is offline.</li>
+        <li>Built an MCP client with per-tool approvals, with regression tests for reconnects and pagination.</li>
+    </ul>
+
+    <h3><a href="https://staticly.online">Staticly</a></h3>
+    <p><strong>AI website generator</strong></p>
+    <ul>
+        <li>Integrated OpenAI and Gemini with the Vercel AI SDK. Used Cloudflare Workers, Queues, KV and Durable Objects for background site generation and workflow state.</li>
+    </ul>
+
+    <h3><a href="https://github.com/dreamshiftdev/dreamshift">Dreamshift</a></h3>
+    <p><strong>Contributor</strong></p>
+    <ul>
+        <li>Merged 8 PRs, mostly hardening the Chrome extension: fixed attach/detach and socket race conditions, stopped retries on replaced or unauthorized sessions, and cleaned up on disconnect.</li>
+        <li>Added linux-arm64 support to the CLI installer, with tests.</li>
+    </ul>
+
     <h2>Education</h2>
     <h3>American International University Bangladesh</h3>
     <p>Bachelor in Computer Science and Engineering (March 2012) - Dhaka, BD</p>
@@ -70,7 +108,7 @@
     <h4>Frontend:</h4>
     <ul>
         <li>Programming Languages: JavaScript, TypeScript</li>
-        <li>Frameworks: React.js, Vue.js, Ember.js, Angular.js, React Native, Svelte</li>
+        <li>Frameworks: React.js, Next.js, Svelte, XState, React Native, Vue.js, Ember.js, Angular.js</li>
         <li>JamStack: 11ty, Gatsby.js, Next.js, Nuxt.js</li>
         <li>Preprocessors: Sass, PostCSS</li>
         <li>Build Tools: Vite, Gulp, Webpack, Rollup, Snowpack</li>
@@ -81,11 +119,13 @@
 
     <h4>Backend:</h4>
     <ul>
-        <li>Programming Languages: PHP, JavaScript (Node.js), Python, Typescript</li>
+        <li>Programming Languages: TypeScript, JavaScript (Node.js), PHP, Python</li>
         <li>Frameworks: Express, Laravel, Flask, FastAPI</li>
+        <li>APIs and AI: REST APIs, MCP, AI tool calling</li>
         <li>Server: Apache, Nginx</li>
-        <li>Database: MySQL, PostgreSQL, MongoDB, Firebase, Supabase</li>
-        <li>Others: Docker, AWS, GCP</li>
+        <li>Database: PostgreSQL, MySQL, SQLite, MongoDB, Firebase, Supabase</li>
+        <li>Cloud and DevOps: Cloudflare Workers and Durable Objects, AWS, GCP, Docker, GitHub Actions</li>
+        <li>Testing: Vitest, Playwright, Jest</li>
     </ul>
 
     <h4>Other Skills:</h4>
@@ -99,7 +139,7 @@
     <p>Tinkering with old hardware, Cooking, Running</p>
 
     <h3>Certifications</h3>
-    <p>Details omitted for brevity.</p>
+    <p><a href="https://www.freecodecamp.org/certification/azs06/back-end-development-and-apis">FreeCodeCamp - Backend Development &amp; APIs</a></p>
 
 </body>
 </html>

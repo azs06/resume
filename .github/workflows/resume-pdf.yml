@@ -1,0 +1,74 @@
+name: Build resume PDF
+
+# Regenerates resume.pdf from index.html whenever the page changes, and commits it
+# so GitHub Pages serves it next to the page at /resume/resume.pdf.
+# - On a pull request, the PDF is committed to the PR branch, so it is part of the merge.
+# - On a direct push to main, it is committed to main and a Pages rebuild is requested.
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - scripts/build-pdf.mjs
+      - .github/workflows/resume-pdf.yml
+  pull_request:
+    paths:
+      - index.html
+      - scripts/build-pdf.mjs
+      - .github/workflows/resume-pdf.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: resume-pdf-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Pull requests from forks can't be pushed to with this token.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+
+      - name: Build resume.pdf
+        run: node scripts/build-pdf.mjs
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resume-pdf
+          path: resume.pdf
+
+      - name: Commit resume.pdf if it changed
+        id: commit
+        run: |
+          git add resume.pdf
+          if git diff --cached --quiet; then
+            echo "resume.pdf unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Regenerate resume.pdf from index.html"
+          git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Rebuild GitHub Pages
+        if: steps.commit.outputs.pushed == 'true' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages rebuild request failed; the next push will publish the PDF."
